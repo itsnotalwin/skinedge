@@ -1,0 +1,9 @@
+# Market collection
+
+`python pipeline/collect.py` collects a small research basket from documented, read-only endpoints. Steam listings are observed through TastyRock and settle in Steam Wallet. TastyRock sellers' fixed-price offers are separate USD cash-market observations. Listing counts are total available supply; depth at the lowest price is unknown. No per-copy float, pattern or immediate transferability is inferred. Entries with a special phase that the source cannot identify are excluded from exact comparisons.
+
+The public API permits use in a site or app, requests caching and a visible **[Data by TastyRock](https://tastyrock.com)** credit. It documents 60 requests per minute, a tighter ten-per-minute bulk limit, USD-cent units, aggregate sell counts, and separate TastyRock completed sales. The collector retains only selected market facts. It never collects store identities. Sources: [public API and limits](https://tastyrock.com/projects/marketplace/api), [terms §9](https://tastyrock.com/legal/terms).
+
+The public [Skinport API](https://docs.skinport.com/) returned HTTP 403 from the verification environment. Its [rate limit](https://docs.skinport.com/introduction/rate-limits) covers both items and history. No Skinport series is published. CSFloat requires suitable account/API permissions. Market.CSGO's [terms §2.4](https://market.csgo.com/de/static/terms) require consent for redistribution. Direct Steam scraping, noncommercial academic data and undocumented endpoints are excluded.
+
+The collector preserves each last-good partition on temporary failure and exposes its status. Source timestamps follow each row; reconnecting cannot freshen an earlier observation. A bounded daily archive contains only newly observed records. Test with `python -m unittest discover -s tests`. Access is anonymous. No API keys are needed.
